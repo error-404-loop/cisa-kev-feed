@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="CISA KEV Feed — browse CISA's Known Exploited Vulnerabilities catalog with fast search, Microsoft / Windows, ransomware, and due-soon filters."
+    />
+    <link rel="icon" href="data:," />
+    <title>CISA KEV Feed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <a class="home-link" href="https://error404loop.com/">← error<b>404</b>loop.com</a>
+        <h1>CISA KEV Feed</h1>
+        <p class="tagline">
+          Browse CISA’s Known Exploited Vulnerabilities catalog — search CVEs, filter Microsoft /
+          Windows and ransomware entries, and copy a ticket-ready summary.
+        </p>
+        <aside class="source-note" role="note">
+          <span class="lock" aria-hidden="true">CISA</span>
+          <p>
+            Catalog data is copied from the official
+            <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a>
+            JSON feed and refreshed automatically. Always confirm details on NVD and the vendor
+            advisory before acting.
+          </p>
+        </aside>
+      </header>
+
+      <main>
+        <p class="status" id="status">Loading CISA KEV catalog…</p>
+        <p class="banner-error" id="load-error" hidden></p>
+
+        <section aria-labelledby="kpi-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="kpi-h">Catalog snapshot</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <span class="k">Total KEVs</span>
+              <span class="v" id="kpi-total">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k">Added last 7 days</span>
+              <span class="v" id="kpi-last7">—</span>
+            </div>
+            <div class="kpi">
+              <span class="k">Added last 30 days</span>
+              <span class="v" id="kpi-last30">—</span>
+            </div>
+            <div class="kpi kpi-alert">
+              <span class="k">Known ransomware</span>
+              <span class="v" id="kpi-ransom">—</span>
+            </div>
+            <div class="kpi kpi-meta">
+              <span class="k">Catalog version</span>
+              <span class="v v-small" id="kpi-version">—</span>
+            </div>
+            <div class="kpi kpi-meta">
+              <span class="k">Last released</span>
+              <span class="v v-small" id="kpi-released">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="filter-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="filter-h">Search &amp; filters</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="panel">
+            <label class="field-label" for="search">Search CVE, vendor, product, name, or description</label>
+            <input
+              id="search"
+              class="search"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="CVE-2024-…, Exchange, ransomware, SharePoint…"
+            />
+
+            <div class="pills" role="group" aria-label="Quick filters">
+              <button type="button" class="pill is-active" data-preset="all" aria-pressed="true">All</button>
+              <button type="button" class="pill" data-preset="microsoft" aria-pressed="false">
+                Microsoft / Windows
+              </button>
+              <button type="button" class="pill" data-preset="last30" aria-pressed="false">Last 30 Days</button>
+              <button type="button" class="pill" data-preset="ransomware" aria-pressed="false">
+                Known Ransomware
+              </button>
+              <button type="button" class="pill" data-preset="dueSoon" aria-pressed="false">
+                Due Soon (Next 21 Days)
+              </button>
+            </div>
+
+            <div class="controls">
+              <label class="control">
+                <span class="field-label">Vendor</span>
+                <select id="vendor">
+                  <option value="all">All vendors</option>
+                </select>
+              </label>
+              <label class="control">
+                <span class="field-label">Sort</span>
+                <select id="sort">
+                  <option value="newest">Newest Added</option>
+                  <option value="due">Due Date</option>
+                  <option value="cve">CVE ID</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="results-h">
+          <div class="sec-head">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <h2 id="results-h">Vulnerabilities</h2>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <p class="results-meta" id="results-meta" aria-live="polite">Waiting for catalog…</p>
+          <div class="vuln-list" id="vuln-list"></div>
+          <p class="empty" id="empty" hidden>No KEVs match the current search and filters.</p>
+          <div class="more-wrap" id="more-wrap" hidden>
+            <button type="button" class="btn btn-primary" id="show-more">Show more</button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span class="brand">error<b>404</b>loop — CISA KEV Feed</span>
+        <span>
+          Data:
+          <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>
+        </span>
+      </footer>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
