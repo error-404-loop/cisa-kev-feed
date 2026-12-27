@@ -13,21 +13,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="home-link" href="https://error404loop.com/">← error404loop.com</a>
+        <span class="header-brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          error<b>404</b>loop<span class="cursor" aria-hidden="true"></span>
+        </span>
+      </div>
+    </header>
+
     <div class="wrap">
-      <header class="hero">
-        <a class="home-link" href="https://error404loop.com/">← error<b>404</b>loop.com</a>
+      <div class="hero">
         <h1>CISA KEV Feed</h1>
         <p class="tagline">
           Browse CISA’s Known Exploited Vulnerabilities catalog — search CVEs, filter Microsoft /
           Windows and ransomware entries, and copy a ticket-ready summary.
         </p>
         <aside class="source-note" role="note">
+          <span class="status-dot" aria-hidden="true"></span>
           <span class="lock" aria-hidden="true">CISA</span>
           <p>
             Catalog data is copied from the official
@@ -36,7 +46,7 @@
             advisory before acting.
           </p>
         </aside>
-      </header>
+      </div>
 
       <main>
         <p class="status" id="status">Loading CISA KEV catalog…</p>
